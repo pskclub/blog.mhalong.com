@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useEffect, useRef, useSyncExternalStore, useTransition } from 'react'
 import Image from 'next/image'
 import { useTheme } from 'next-themes'
 import {
@@ -189,11 +189,8 @@ function DesktopNavigation (props: React.ComponentPropsWithoutRef<'nav'>) {
 function ThemeToggle () {
   let { resolvedTheme, setTheme } = useTheme()
   let otherTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
-  let [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  // false on the server and on the first render, true in the browser after that
+  let mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
 
   return (
     <button

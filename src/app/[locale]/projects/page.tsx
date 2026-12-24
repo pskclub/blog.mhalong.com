@@ -1,3 +1,4 @@
+import { use } from 'react'
 import Image from 'next/image'
 import clsx from 'clsx'
 
@@ -82,9 +83,10 @@ function LinkIcon (props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export async function generateMetadata ({ params: { locale } }: {
-  params: { locale: string }
+export async function generateMetadata ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = await params
   const t = await getTranslations({ locale })
 
   return pageMetadata({
@@ -95,9 +97,10 @@ export async function generateMetadata ({ params: { locale } }: {
   })
 }
 
-export default function Projects ({ params: { locale } }: {
-  params: { locale: string }
+export default function Projects ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = use(params)
   setRequestLocale(locale)
   const t = useTranslations('projects')
   return (

@@ -1,3 +1,4 @@
+import { use } from 'react'
 import Image, { type ImageProps } from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
@@ -215,9 +216,10 @@ function Photos () {
   )
 }
 
-export default function Home ({ params: { locale } }: {
-  params: { locale: string }
+export default function Home ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = use(params)
   setRequestLocale(locale)
   const t = useTranslations('home')
   return (

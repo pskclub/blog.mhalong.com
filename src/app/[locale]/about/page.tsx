@@ -1,3 +1,4 @@
+import { use } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
@@ -51,9 +52,10 @@ function MailIcon (props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export async function generateMetadata ({ params: { locale } }: {
-  params: { locale: string }
+export async function generateMetadata ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = await params
   const t = await getTranslations({ locale })
 
   return pageMetadata({
@@ -64,9 +66,10 @@ export async function generateMetadata ({ params: { locale } }: {
   })
 }
 
-export default function About ({ params: { locale } }: {
-  params: { locale: string }
+export default function About ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = use(params)
   setRequestLocale(locale)
   const t = useTranslations('about')
   return (
