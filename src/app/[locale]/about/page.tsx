@@ -1,4 +1,3 @@
-import { type Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
@@ -11,8 +10,9 @@ import {
   LinkedInIcon,
 } from '@/components/SocialIcons'
 import portraitImage from '@/images/portrait.jpg'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
+import { pageMetadata } from '@/lib/site'
 
 function SocialLink ({
   className,
@@ -51,10 +51,17 @@ function MailIcon (props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'About',
-  description:
-    'I’m Passakon Puttasuwan. คุณไม่ได้ไม่เก่ง คุณแค่ไม่ฝึก',
+export async function generateMetadata ({ params: { locale } }: {
+  params: { locale: string }
+}) {
+  const t = await getTranslations({ locale })
+
+  return pageMetadata({
+    locale,
+    path: '/about',
+    title: t('menu.about'),
+    description: t('about.intro.p1'),
+  })
 }
 
 export default function About ({ params: { locale } }: {

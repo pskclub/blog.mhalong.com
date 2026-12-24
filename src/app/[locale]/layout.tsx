@@ -1,21 +1,28 @@
 import { type Metadata } from 'next'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import BaseLayout from '@/components/BaseLayout'
+import { pageMetadata, SITE_URL } from '@/lib/site'
 
 export function generateStaticParams () {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export const metadata: Metadata = {
-  title: {
-    template: '%s - I’m Passakon, A Software Engineer & Full Stack Developer',
-    default:
-      'Passakon Puttasuwan - Software Engineer & Full Stack Developer',
-  },
-  description:
-    'I’m Passakon, Experienced Full Stack Engineer with extensive expertise in backend development using Golang and frontend development with Vue.js/Nuxt.js. Proven track record in implementing DevOps practices and building scalable enterprise solutions. Strong focus on system architecture, code quality, and automated deployment pipelines.',
+export async function generateMetadata ({ params: { locale } }: {
+  params: { locale: string }
+}): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'home' })
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    ...pageMetadata({ locale, description: t('description') }),
+    title: {
+      template: '%s - I’m Passakon, A Software Engineer & Full Stack Developer',
+      default:
+        'Passakon Puttasuwan - Software Engineer & Full Stack Developer',
+    },
+  }
 }
 
 export default async function RootLayout ({

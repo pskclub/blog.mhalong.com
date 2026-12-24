@@ -24,10 +24,8 @@ function ArrowLeftIcon (props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export function ArticleLayout ({
   article,
-  isLoading,
 }: {
   article: Article
-  isLoading: boolean
 }) {
   let router = useRouter()
   let { previousPathname } = useContext(AppContext)
@@ -64,6 +62,7 @@ export function ArticleLayout ({
             </header>
             {article.tags && <div className={'flex gap-3 mt-3 mb-6 flex-wrap'}>
               {(article.tags || []).map((v) => <span
+                key={v}
                 className="inline-flex items-center text-xs font-medium">#{v}</span>)
               }
             </div>}

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { AppLink } from '@/components/AppLink'
 
 import { ContainerInner, ContainerOuter } from '@/components/Container'
 import { useTranslations } from 'next-intl'
@@ -11,12 +11,12 @@ function NavLink ({
   children: React.ReactNode
 }) {
   return (
-    <Link
+    <AppLink
       href={href}
       className="transition hover:text-teal-500 dark:hover:text-teal-400"
     >
       {children}
-    </Link>
+    </AppLink>
   )
 }
 

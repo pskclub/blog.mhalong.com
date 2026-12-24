@@ -1,8 +1,9 @@
 import { Card } from '@/components/Card'
 import { Section } from '@/components/Section'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
+import { pageMetadata } from '@/lib/site'
 
 function ToolsSection ({
   children,
@@ -36,9 +37,17 @@ function Tool ({
   )
 }
 
-export const metadata = {
-  title: 'Uses',
-  description: 'Software I use, gadgets I love, and other things I recommend.',
+export async function generateMetadata ({ params: { locale } }: {
+  params: { locale: string }
+}) {
+  const t = await getTranslations({ locale })
+
+  return pageMetadata({
+    locale,
+    path: '/uses',
+    title: t('menu.uses'),
+    description: t('uses.title'),
+  })
 }
 
 export default function Uses ({ params: { locale } }: {
