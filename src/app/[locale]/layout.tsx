@@ -4,7 +4,7 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import BaseLayout from '@/components/BaseLayout'
-import { pageMetadata, SITE_URL } from '@/lib/site'
+import { pageMetadata, SITE_NAME, SITE_URL } from '@/lib/site'
 
 export function generateStaticParams () {
   return routing.locales.map((locale) => ({ locale }))
@@ -20,9 +20,8 @@ export async function generateMetadata ({ params }: {
     metadataBase: new URL(SITE_URL),
     ...pageMetadata({ locale, description: t('description') }),
     title: {
-      template: '%s - I’m Passakon, A Software Engineer & Full Stack Developer',
-      default:
-        'Passakon Puttasuwan - Software Engineer & Full Stack Developer',
+      template: `%s - ${SITE_NAME}`,
+      default: `${SITE_NAME} - Technical Specialist & Full Stack Engineer`,
     },
   }
 }

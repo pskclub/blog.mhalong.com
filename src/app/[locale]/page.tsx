@@ -1,7 +1,7 @@
 import { use } from 'react'
 import Image, { type ImageProps } from 'next/image'
-import Link from 'next/link'
 import clsx from 'clsx'
+import { AppLink } from '@/components/AppLink'
 import { Container } from '@/components/Container'
 import {
   FacebookIcon,
@@ -20,9 +20,12 @@ import image3 from '@/images/photos/image-3.webp'
 import image4 from '@/images/photos/image-4.webp'
 import image5 from '@/images/photos/image-5.webp'
 import { ArticleList } from '@/components/ArticleList'
+import { ProjectCard } from '@/components/ProjectCard'
 import { Button } from '@/components/Button'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
+import { formatMonth } from '@/lib/formatDate'
+import { projects } from '@/lib/projects'
 
 function BriefcaseIcon (props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -63,14 +66,14 @@ function ArrowDownIcon (props: React.ComponentPropsWithoutRef<'svg'>) {
 function SocialLink ({
   icon: Icon,
   ...props
-}: React.ComponentPropsWithoutRef<typeof Link> & {
+}: React.ComponentPropsWithoutRef<typeof AppLink> & {
   icon: React.ComponentType<{ className?: string }>
 }) {
   return (
-    <Link className="group -m-1 p-1" {...props} target={'_blank'}>
+    <AppLink className="group -m-1 p-1" {...props} target={'_blank'}>
       <Icon
         className="h-6 w-6 fill-zinc-500 transition group-hover:fill-zinc-600 dark:fill-zinc-400 dark:group-hover:fill-zinc-300"/>
-    </Link>
+    </AppLink>
   )
 }
 
@@ -78,18 +81,14 @@ interface Role {
   company: string
   title: string
   logo: ImageProps['src']
-  start: string | { label: string; dateTime: string }
-  end: string | { label: string; dateTime: string }
+  start: string
+  // Left out for the current job
+  end?: string
 }
 
 function Role ({ role }: { role: Role }) {
-  let startLabel =
-    typeof role.start === 'string' ? role.start : role.start.label
-  let startDate =
-    typeof role.start === 'string' ? role.start : role.start.dateTime
-
-  let endLabel = typeof role.end === 'string' ? role.end : role.end.label
-  let endDate = typeof role.end === 'string' ? role.end : role.end.dateTime
+  const t = useTranslations('home')
+  const locale = useLocale()
 
   return (
     <li className="flex gap-4">
@@ -99,24 +98,22 @@ function Role ({ role }: { role: Role }) {
                unoptimized/>
       </div>
       <dl className="flex flex-auto flex-wrap gap-x-2">
-        <dt className="sr-only">Company</dt>
+        <dt className="sr-only">{t('company')}</dt>
         <dd
           className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
           {role.company}
         </dd>
-        <dt className="sr-only">Role</dt>
-        <dd className="text-xs text-zinc-500 dark:text-zinc-400">
+        <dt className="sr-only">{t('role')}</dt>
+        <dd className="text-xs text-zinc-600 dark:text-zinc-400">
           {role.title}
         </dd>
-        <dt className="sr-only">Date</dt>
-        <dd
-          className="ml-auto text-xs text-zinc-400 dark:text-zinc-500"
-          aria-label={`${startLabel} until ${endLabel}`}
-        >
-          <time dateTime={startDate}>{startLabel}</time>
-          {' '}
-          <span aria-hidden="true">—</span>{' '}
-          <time dateTime={endDate}>{endLabel}</time>
+        <dt className="sr-only">{t('period')}</dt>
+        <dd className="ml-auto text-xs text-zinc-500 dark:text-zinc-400">
+          <time dateTime={role.start}>{formatMonth(role.start, locale)}</time>
+          {' – '}
+          {role.end
+            ? <time dateTime={role.end}>{formatMonth(role.end, locale)}</time>
+            : t('present')}
         </dd>
       </dl>
     </li>
@@ -130,10 +127,6 @@ function Resume () {
       title: 'Technical Specialist',
       start: '2024-10',
       logo: finemaImage,
-      end: {
-        label: 'Present',
-        dateTime: new Date().getFullYear().toString(),
-      },
     },
     {
       company: 'Finema',
@@ -188,31 +181,87 @@ function Resume () {
   )
 }
 
+const photos = [
+  { id: 'training', image: image1 },
+  { id: 'sentry', image: image2 },
+  { id: 'startup', image: image3 },
+  { id: 'pitching', image: image4 },
+  { id: 'guitar', image: image5 },
+] as const
+
 function Photos () {
+  const t = useTranslations('home.photos')
   let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
 
   return (
-    <div className="mt-16 sm:mt-20">
-      <div
-        className="-my-4 flex justify-center gap-3 overflow-hidden py-4 sm:gap-3">
-        {[image1, image2, image3, image4, image5].map((image, imageIndex) => (
-          <div
-            key={image.src}
-            className={clsx(
-              'relative aspect-[16/9] w-44 flex-none overflow-hidden rounded-xl bg-zinc-100 sm:w-72 sm:rounded-2xl dark:bg-zinc-800',
-              rotations[imageIndex % rotations.length],
-            )}
-          >
+    <ul
+      aria-label={t('label')}
+      tabIndex={0}
+      className="mt-12 flex gap-3 overflow-x-auto px-4 py-4 [scrollbar-width:none] sm:mt-16 sm:px-8 min-[1500px]:justify-center [&::-webkit-scrollbar]:hidden">
+      {photos.map(({ id, image }, index) => (
+        <li
+          key={id}
+          className={clsx(
+            'relative aspect-[16/9] w-56 flex-none overflow-hidden rounded-xl bg-zinc-100 sm:w-72 sm:rounded-2xl dark:bg-zinc-800',
+            rotations[index % rotations.length],
+          )}
+        >
+          <figure>
             <Image
               src={image}
               alt=""
-              sizes="(min-width: 640px) 18rem, 11rem"
+              sizes="(min-width: 640px) 18rem, 14rem"
               className="absolute inset-0 h-full w-full object-cover"
             />
-          </div>
-        ))}
+            <figcaption
+              className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 text-xs font-medium text-white">
+              {t(id)}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function FeaturedProjects () {
+  const t = useTranslations('home')
+
+  return (
+    <Container className="mt-16 md:mt-20">
+      <div className="flex items-baseline justify-between gap-4">
+        <SectionTitle>{t('projects')}</SectionTitle>
+        <MoreLink href="/projects">{t('allProjects')}</MoreLink>
       </div>
-    </div>
+      <ul
+        className="mt-10 grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.slice(0, 3).map((project) => (
+          <ProjectCard key={project.id} project={project} heading="h3"/>
+        ))}
+      </ul>
+    </Container>
+  )
+}
+
+function SectionTitle ({ children }: { children: React.ReactNode }) {
+  return (
+    <h2
+      className="text-xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
+      {children}
+    </h2>
+  )
+}
+
+function MoreLink ({ href, children }: {
+  href: string
+  children: React.ReactNode
+}) {
+  return (
+    <AppLink
+      href={href}
+      className="flex-none text-sm font-medium text-teal-700 hover:underline dark:text-teal-400">
+      {children}
+    </AppLink>
   )
 }
 
@@ -222,46 +271,57 @@ export default function Home ({ params }: {
   const { locale } = use(params)
   setRequestLocale(locale)
   const t = useTranslations('home')
+  const about = useTranslations('about')
   return (
     <>
       <Container className="mt-9">
         <div className="max-w-2xl">
           <h1
             className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            Software Engineer & Full Stack Developer
+            {t('title')}
           </h1>
-          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
+          <p
+            className="mt-4 text-xl font-medium text-zinc-700 dark:text-zinc-200">
+            {t('tagline')}
+          </p>
+          <p className="mt-4 text-base text-zinc-600 dark:text-zinc-400">
             {t('description')}
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink href="https://www.facebook.com/mhalongcom"
-                        icon={FacebookIcon}>
-              Follow on Facebook
-            </SocialLink>
+                        aria-label={about('social.facebook')}
+                        icon={FacebookIcon}/>
             <SocialLink
               href="https://www.instagram.com/pskclub"
-              aria-label="Follow on Instagram"
+              aria-label={about('social.instagram')}
               icon={InstagramIcon}
             />
             <SocialLink
               href="https://github.com/pskclub"
-              aria-label="Follow on GitHub"
+              aria-label={about('social.github')}
               icon={GitHubIcon}
             />
             <SocialLink
               href="https://www.linkedin.com/in/pskclub/"
-              aria-label="Follow on LinkedIn"
+              aria-label={about('social.linkedin')}
               icon={LinkedInIcon}
             />
           </div>
         </div>
       </Container>
       <Photos/>
-      <Container className="mt-24 md:mt-28">
+      <FeaturedProjects/>
+      <Container className="mt-20 md:mt-24">
         <div
           className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          <div className="flex flex-col gap-16">
-            <ArticleList max={3}/>
+          <div>
+            <div className="flex items-baseline justify-between gap-4">
+              <SectionTitle>{t('articles')}</SectionTitle>
+              <MoreLink href="/articles">{t('allArticles')}</MoreLink>
+            </div>
+            <div className="mt-10 flex flex-col gap-16">
+              <ArticleList max={3}/>
+            </div>
           </div>
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             <Resume/>

@@ -2,7 +2,7 @@ import type { Article } from '@/lib/articles'
 import { Card } from '@/components/Card'
 import { DEVTO_PROFILE_URL, getArticles, getReadingMinutes } from '@/lib/devto'
 import { formatDate } from '@/lib/formatDate'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 type ArticleProps = {
   article: Article
@@ -11,13 +11,14 @@ type ArticleProps = {
 
 function Article ({ article, minutes }: ArticleProps) {
   const t = useTranslations('articles')
+  const locale = useLocale()
   return (
     <Card as="article">
       <Card.Title href={`/articles/${article.slug}`}>
         {article.title}
       </Card.Title>
       <Card.Eyebrow as="time" dateTime={article.published_at} decorate>
-        {formatDate(article.published_at)}
+        {formatDate(article.published_at, locale)}
       </Card.Eyebrow>
       <Card.Description>{article.description}</Card.Description>
       {article.tag_list &&
@@ -37,6 +38,7 @@ function Article ({ article, minutes }: ArticleProps) {
 
 function ArticleMain ({ article, minutes }: ArticleProps) {
   const t = useTranslations('articles')
+  const locale = useLocale()
   return (
     <article className="md:grid md:grid-cols-4 md:items-baseline">
       <Card className="md:col-span-3">
@@ -49,7 +51,7 @@ function ArticleMain ({ article, minutes }: ArticleProps) {
           className="md:hidden"
           decorate
         >
-          {formatDate(article.published_at)}
+          {formatDate(article.published_at, locale)}
         </Card.Eyebrow>
         <Card.Description>{article.description}</Card.Description>
         {article.tag_list &&
@@ -70,7 +72,7 @@ function ArticleMain ({ article, minutes }: ArticleProps) {
         dateTime={article.published_at}
         className="mt-1 hidden md:block"
       >
-        {formatDate(article.published_at)}
+        {formatDate(article.published_at, locale)}
       </Card.Eyebrow>
     </article>
   )

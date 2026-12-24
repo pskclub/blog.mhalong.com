@@ -1,9 +1,27 @@
 {
   "en": {
     "home": {
-      "description": "I’m Passakon, Experienced Full Stack Engineer with extensive expertise in backend development using Golang and frontend development with Vue.js/Nuxt.js. Proven track record in implementing DevOps practices and building scalable enterprise solutions. Strong focus on system architecture, code quality, and automated deployment pipelines.",
+      "title": "Hi, I’m Passakon.",
+      "tagline": "I like making big, complex systems as easy to use as possible.",
+      "description": "I’m a Technical Specialist at Finema. I write backends in Golang and frontends in Vue.js/Nuxt.js, and I care about system architecture, code quality and automated deployment.",
+      "projects": "Projects",
+      "allProjects": "All projects",
+      "articles": "Latest articles",
+      "allArticles": "All articles",
       "download": "Download",
-      "work": "Work"
+      "work": "Work",
+      "company": "Company",
+      "role": "Role",
+      "period": "Period",
+      "present": "Present",
+      "photos": {
+        "label": "Photos",
+        "training": "Speaking in a training room",
+        "sentry": "Talk: Vue Error Logging to Sentry",
+        "startup": "Krungsri Uni Startup 2016, final round",
+        "pitching": "Popular Vote prize, IP Fair Pitching 2016",
+        "guitar": "Playing the guitar"
+      }
     },
     "uses": {
       "title": "Software I use, gadgets I love, and other things I recommend.",
@@ -130,7 +148,33 @@
     },
     "projects": {
       "title": "Building tools and applications that solve real problems.",
-      "intro": "Over the years, I've worked on various development projects focusing on performance, scalability, and user experience. Most of my work involves full-stack development, DevOps practices, and system architecture. Here are some projects that represent my journey and growth as a developer."
+      "intro": "Over the years, I've worked on various development projects focusing on performance, scalability, and user experience. Most of my work involves full-stack development, DevOps practices, and system architecture. Here are some projects that represent my journey and growth as a developer.",
+      "items": {
+        "paysync": {
+          "name": "PaySync",
+          "description": "Splits food bills fairly, so nobody ends up paying too much."
+        },
+        "chords": {
+          "name": "Mhalong chords",
+          "description": "Look up and learn guitar chords, with diagrams and detailed finger positions."
+        },
+        "mineCore": {
+          "name": "mine-core",
+          "description": "A batteries-included Go framework for backend services: HTTP, SQL, MongoDB, cache, queues, jobs, storage and observability behind one consistent context."
+        },
+        "qraft": {
+          "name": "QRAFT",
+          "description": "QR Generator for everyone"
+        },
+        "name": {
+          "name": "Name numerology",
+          "description": "Analyses first names and surnames with Thai numerology and kalakini letters."
+        },
+        "igetdorm": {
+          "name": "iGetDorm",
+          "description": "A dormitory information platform for KMITL students, helping them find accommodation near campus. The project was recognized as a top 8 finalist in Krungsri Uni Startup competition."
+        }
+      }
     },
     "speaking": {
       "title": "I've had the opportunity to speak at various tech events and meetups.",
@@ -142,22 +186,22 @@
         "experience": {
           "title": "Experience Stories",
           "description": "Shared real-world development experiences and career insights with computer science students, focusing on practical lessons and career preparation in the software industry.",
-          "event": "CSCamp @KMITL"
+          "event": "CSCamp @KMITL · 2018"
         },
         "microfrontend": {
           "title": "มาลองดูซิ Micro-frontend เป็นไปได้จริงไหม?",
           "description": "Explored the possibilities and practical implementation of Micro-frontend architecture, discussing its benefits, challenges, and real-world applications in modern web development.",
-          "event": "Vue.js Thailand Meetup #4"
+          "event": "Vue.js Thailand Meetup #4 · 2018"
         },
         "sentry": {
           "title": "Vue Error Logging to Sentry",
           "description": "Demonstrated effective error tracking and monitoring in Vue.js applications using Sentry, covering implementation strategies and best practices for production applications.",
-          "event": "Vue.js Thailand Meetup #5"
+          "event": "Vue.js Thailand Meetup #5 · 2019"
         },
         "typescript": {
           "title": "Vue.js with TypeScript",
           "description": "Shared insights on integrating TypeScript with Vue.js, highlighting type safety benefits, development workflow improvements, and practical implementation techniques.",
-          "event": "TypeScript Thailand Meetup #1"
+          "event": "TypeScript Thailand Meetup #1 · 2018"
         }
       }
     },
@@ -166,12 +210,13 @@
       "intro": "All of my thoughts on full-stack development, DevOps practices, and software engineering experiences, collected in chronological order.",
       "read": "Read Article",
       "min_read": "min read",
-      "empty": "Articles could not load right now. Read them on dev.to."
+      "empty": "Articles could not load right now. Read them on dev.to.",
+      "back": "Go back"
     },
     "about": {
-      "title": "I'm Passakon. Software Engineer & Full Stack Developer",
+      "title": "I'm Passakon. Technical Specialist & Full Stack Engineer",
       "intro": {
-        "p1": "With over 6 years of experience in software development, I've evolved from a Software developer to a technical specialist who bridges the gap between complex backend systems and intuitive frontend experiences. My journey has been driven by a constant desire to learn and master new technologies.",
+        "p1": "I've worked in software development since 2017 and have evolved from a software developer to a technical specialist who bridges the gap between complex backend systems and intuitive frontend experiences. My journey has been driven by a constant desire to learn and master new technologies.",
         "p2": "Currently, I'm working as a Technical Specialist at Finema, where I develop enterprise-grade solutions and lead technical implementations. My role involves architecting scalable systems, developing core libraries, and establishing robust development practices."
       },
       "whatIDo": {
@@ -192,7 +237,7 @@
       "quote": "\"You're not untalented; you're just untrained.\" - This philosophy drives my approach to both personal growth and team development.",
       "connect": {
         "title": "Let's Connect",
-        "content": "I'm always interested in discussing new opportunities, technical challenges, or just connecting with fellow developers. Feel free to reach out to me through"
+        "content": "I'm always interested in discussing new opportunities, technical challenges, or just connecting with fellow developers. Feel free to reach out through any of the links on this page."
       },
       "social": {
         "facebook": "Follow on Facebook",
@@ -207,7 +252,12 @@
       "articles": "Articles",
       "projects": "Projects",
       "speaking": "Speaking",
-      "uses": "Uses"
+      "uses": "Uses",
+      "menu": "Menu",
+      "close": "Close menu",
+      "language": "Language",
+      "lightTheme": "Switch to light theme",
+      "darkTheme": "Switch to dark theme"
     },
     "error": {
       "title": "This page could not load",
@@ -222,13 +272,57 @@
   },
   "th": {
     "home": {
-      "description": "สวัสดีครับ ผมภาสกร เป็น Full Stack Engineer ชอบเขียนโค้ด backend ด้วย Golang และ frontend ด้วย Vue.js/Nuxt.js มีประสบการณ์ในการปรับใช้แนวทาง DevOps และสร้างโซลูชันที่ใช้งานได้จริงและขยายระบบได้แบบมือโปร สนใจเรื่องระบบ architecture โค้ดคุณภาพ และการ deploy อัตโนมัติ",
+      "title": "สวัสดีครับ ผมภาสกร",
+      "tagline": "ชอบทำระบบใหญ่ๆ ที่ซับซ้อน ให้ใช้งานง่ายที่สุด",
+      "description": "ผมเป็น Technical Specialist ที่ Finema เขียน backend ด้วย Golang และ frontend ด้วย Vue.js/Nuxt.js สนใจเรื่องสถาปัตยกรรมระบบ คุณภาพของโค้ด และการ deploy อัตโนมัติ",
+      "projects": "ผลงาน",
+      "allProjects": "ดูผลงานทั้งหมด",
+      "articles": "บทความล่าสุด",
+      "allArticles": "ดูบทความทั้งหมด",
       "download": "ดาวน์โหลด",
-      "work": "ประวัติการทำงาน"
+      "work": "ประวัติการทำงาน",
+      "company": "บริษัท",
+      "role": "ตำแหน่ง",
+      "period": "ช่วงเวลา",
+      "present": "ปัจจุบัน",
+      "photos": {
+        "label": "รูปกิจกรรม",
+        "training": "บรรยายในห้องอบรม",
+        "sentry": "พูดเรื่อง Vue Error Logging to Sentry",
+        "startup": "รอบชิง Krungsri Uni Startup 2016",
+        "pitching": "รางวัล Popular Vote งาน IP Fair Pitching 2016",
+        "guitar": "เล่นกีตาร์"
+      }
     },
     "projects": {
       "title": "เครื่องมือและแอปฯ ที่สร้างมาแก้ปัญหาจริง",
-      "intro": "ตลอดหลายปีที่ผ่านมา ผมทำโปรเจกต์มาหลายแบบ โดยเน้นเรื่องประสิทธิภาพ การขยายระบบ และประสบการณ์ของผู้ใช้ งานส่วนใหญ่เป็น Full Stack, DevOps และการออกแบบระบบ นี่คือผลงานบางส่วนที่เล่าเส้นทางและการเติบโตของผมในฐานะนักพัฒนา"
+      "intro": "ตลอดหลายปีที่ผ่านมา ผมทำโปรเจกต์มาหลายแบบ โดยเน้นเรื่องประสิทธิภาพ การขยายระบบ และประสบการณ์ของผู้ใช้ งานส่วนใหญ่เป็น Full Stack, DevOps และการออกแบบระบบ นี่คือผลงานบางส่วนที่เล่าเส้นทางและการเติบโตของผมในฐานะนักพัฒนา",
+      "items": {
+        "paysync": {
+          "name": "PaySync",
+          "description": "แบ่งค่าอาหารอย่างยุติธรรม ไม่มีใครเสียเปรียบ"
+        },
+        "chords": {
+          "name": "Mhalong chords",
+          "description": "ค้นหาและเรียนรู้คอร์ดกีตาร์ พร้อมแผนภาพและตำแหน่งนิ้วกดที่ละเอียด"
+        },
+        "mineCore": {
+          "name": "mine-core",
+          "description": "เฟรมเวิร์ก Go สำหรับงาน backend ที่รวม HTTP, SQL, MongoDB, cache, คิว, jobs, storage และ observability ไว้หลัง context เดียวกัน"
+        },
+        "qraft": {
+          "name": "QRAFT",
+          "description": "เครื่องมือสร้าง QR สำหรับทุกคน"
+        },
+        "name": {
+          "name": "คำนวณเลขศาสตร์",
+          "description": "วิเคราะห์ชื่อและนามสกุลตามหลักเลขศาสตร์และอักษรกาลกิณี"
+        },
+        "igetdorm": {
+          "name": "iGetDorm",
+          "description": "แพลตฟอร์มข้อมูลหอพักสำหรับนักศึกษา KMITL ช่วยหาที่พักใกล้มหาวิทยาลัย เข้ารอบ 8 ทีมสุดท้ายของการแข่งขัน Krungsri Uni Startup"
+        }
+      }
     },
     "uses": {
       "title": "ซอฟต์แวร์ อุปกรณ์ และของใช้ที่ผมชอบ",
@@ -363,22 +457,22 @@
         "experience": {
           "title": "Experience Stories",
           "description": "แบ่งปันมุมมองจริงจากการทำงาน และข้อคิดสำหรับนักศึกษาที่กำลังจะเข้าสู่วงการซอฟต์แวร์",
-          "event": "CSCamp @KMITL"
+          "event": "CSCamp @KMITL · 2018"
         },
         "microfrontend": {
           "title": "มาลองดูซิ Micro-frontend เป็นไปได้จริงไหม?",
           "description": "พูดถึงข้อดี ข้อเสีย และวิธีใช้งานจริงของสถาปัตยกรรม Micro-frontend",
-          "event": "Vue.js Thailand Meetup #4"
+          "event": "Vue.js Thailand Meetup #4 · 2018"
         },
         "sentry": {
           "title": "Vue Error Logging to Sentry",
           "description": "วิธีติดตั้ง Sentry เพื่อตรวจสอบข้อผิดพลาดใน Vue.js และแนวปฏิบัติที่แนะนำ",
-          "event": "Vue.js Thailand Meetup #5"
+          "event": "Vue.js Thailand Meetup #5 · 2019"
         },
         "typescript": {
           "title": "Vue.js with TypeScript",
           "description": "ประสบการณ์การใช้ TypeScript กับ Vue.js เพิ่มความปลอดภัยและปรับปรุงการทำงาน",
-          "event": "TypeScript Thailand Meetup #1"
+          "event": "TypeScript Thailand Meetup #1 · 2018"
         }
       }
     },
@@ -387,12 +481,13 @@
       "intro": "รวบรวมความคิดทั้งหมดของผมเกี่ยวกับการพัฒนาแบบฟูลสแต็ก การทำ DevOps และประสบการณ์ด้านวิศวกรรมซอฟต์แวร์ เรียงตามลำดับเวลา",
       "read": "อ่านบทความ",
       "min_read": "นาทีในการอ่าน",
-      "empty": "ตอนนี้โหลดบทความไม่ได้ อ่านได้ที่ dev.to"
+      "empty": "ตอนนี้โหลดบทความไม่ได้ อ่านได้ที่ dev.to",
+      "back": "ย้อนกลับ"
     },
     "about": {
-      "title": "ผมภาสกร เป็น Full Stack Engineer และ Software Developer",
+      "title": "ผมภาสกร เป็น Technical Specialist และ Full Stack Engineer",
       "intro": {
-        "p1": "ด้วยประสบการณ์กว่า 6 ปีในการพัฒนาซอฟต์แวร์ ผมได้พัฒนาตัวเองจากนักพัฒนาซอฟแวร์สู่ผู้เชี่ยวชาญด้านเทคนิคที่เชื่อมช่องว่างระหว่างระบบ Backend ที่ซับซ้อนกับประสบการณ์ผู้ใช้ที่เข้าใจง่าย การเดินทางของผมขับเคลื่อนด้วยความต้องการที่จะเรียนรู้และเชี่ยวชาญเทคโนโลยีใหม่ๆ อยู่เสมอ",
+        "p1": "ผมทำงานพัฒนาซอฟต์แวร์มาตั้งแต่ปี 2017 และพัฒนาตัวเองจากนักพัฒนาซอฟต์แวร์สู่ผู้เชี่ยวชาญด้านเทคนิคที่เชื่อมช่องว่างระหว่างระบบ Backend ที่ซับซ้อนกับประสบการณ์ผู้ใช้ที่เข้าใจง่าย การเดินทางของผมขับเคลื่อนด้วยความต้องการที่จะเรียนรู้และเชี่ยวชาญเทคโนโลยีใหม่ๆ อยู่เสมอ",
         "p2": "ปัจจุบันผมทำงานเป็นผู้เชี่ยวชาญด้านเทคนิคที่ Finema ที่ซึ่งผมพัฒนาโซลูชันระดับองค์กรและนำการพัฒนาด้านเทคนิค บทบาทของผมเกี่ยวข้องกับการออกแบบระบบที่สามารถ scale ได้ การพัฒนาไลบรารี่หลัก และการสร้างแนวทางการพัฒนาที่แข็งแกร่ง"
       },
       "whatIDo": {
@@ -412,8 +507,8 @@
       },
       "quote": "\"คุณไม่ได้ไม่เก่ง คุณแค่ยังไม่ฝึก\" - ปรัชญานี้ขับเคลื่อนแนวทางของผมทั้งในการพัฒนาตนเองและการพัฒนาทีม",
       "connect": {
-        "title": "มาพุดคุยกัน",
-        "content": "ผมสนใจที่จะพูดคุยเกี่ยวกับโอกาสใหม่ๆ ความท้าทายทางเทคนิค หรือแค่พูดคุยกับเพื่อนนักพัฒนา อย่าลังเลที่จะติดต่อผมผ่าน"
+        "title": "มาพูดคุยกัน",
+        "content": "ผมสนใจที่จะพูดคุยเกี่ยวกับโอกาสใหม่ๆ ความท้าทายทางเทคนิค หรือแค่พูดคุยกับเพื่อนนักพัฒนา ทักมาได้ทุกช่องทางในหน้านี้"
       },
       "social": {
         "facebook": "ติดตามบน Facebook",
@@ -428,7 +523,12 @@
       "articles": "บทความ",
       "projects": "ผลงาน",
       "speaking": "บรรยาย",
-      "uses": "เครื่องมือ"
+      "uses": "เครื่องมือ",
+      "menu": "เมนู",
+      "close": "ปิดเมนู",
+      "language": "ภาษา",
+      "lightTheme": "เปลี่ยนเป็นธีมสว่าง",
+      "darkTheme": "เปลี่ยนเป็นธีมมืด"
     },
     "error": {
       "title": "โหลดหน้านี้ไม่สำเร็จ",

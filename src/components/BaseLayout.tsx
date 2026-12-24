@@ -4,7 +4,7 @@ import { Providers } from '@/app/[locale]/providers'
 import { Layout } from '@/components/Layout'
 
 const inter = Noto_Sans_Thai({
-  subsets: ['latin'],
+  subsets: ['latin', 'thai'],
   display: 'swap',
 })
 

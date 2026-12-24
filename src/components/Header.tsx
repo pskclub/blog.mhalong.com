@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useSyncExternalStore, useTransition } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import { useTheme } from 'next-themes'
 import {
@@ -14,7 +14,9 @@ import clsx from 'clsx'
 import { Container } from '@/components/Container'
 import avatarImage from '@/images/avatar.webp'
 import { useLocale, useTranslations } from 'next-intl'
-import { Link, type Locale, usePathname, useRouter } from '@/i18n/routing'
+import { Link, type Locale, routing, usePathname } from '@/i18n/routing'
+
+const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', th: 'ภาษาไทย' }
 
 function CloseIcon (props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -102,7 +104,7 @@ function MobileNavigation (
     <Popover {...props}>
       <PopoverButton
         className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
-        Menu
+        {t('menu')}
         <ChevronDownIcon
           className="ml-3 h-auto w-2 stroke-zinc-500 group-hover:stroke-zinc-700 dark:group-hover:stroke-zinc-400"/>
       </PopoverButton>
@@ -116,11 +118,11 @@ function MobileNavigation (
         className="fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-white p-8 ring-1 ring-zinc-900/5 duration-150 data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in dark:bg-zinc-900 dark:ring-zinc-800"
       >
         <div className="flex flex-row-reverse items-center justify-between">
-          <PopoverButton aria-label="Close menu" className="-m-1 p-1">
+          <PopoverButton aria-label={t('close')} className="-m-1 p-1">
             <CloseIcon className="h-6 w-6 text-zinc-500 dark:text-zinc-400"/>
           </PopoverButton>
           <h2 className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            Navigation
+            {t('menu')}
           </h2>
         </div>
         <nav className="mt-6">
@@ -155,14 +157,14 @@ function NavItem ({
         className={clsx(
           'relative block px-3 py-2 transition',
           isActive
-            ? 'text-teal-500 dark:text-teal-400'
-            : 'hover:text-teal-500 dark:hover:text-teal-400',
+            ? 'text-teal-700 dark:text-teal-400'
+            : 'hover:text-teal-700 dark:hover:text-teal-400',
         )}
       >
         {children}
         {isActive && (
           <span
-            className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0"/>
+            className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-teal-700/0 via-teal-700/40 to-teal-700/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0"/>
         )}
       </Link>
     </li>
@@ -186,7 +188,42 @@ function DesktopNavigation (props: React.ComponentPropsWithoutRef<'nav'>) {
   )
 }
 
+function LanguageSwitch () {
+  const t = useTranslations('menu')
+  const current = useLocale()
+  const pathname = usePathname()
+
+  return (
+    <nav
+      aria-label={t('language')}
+      className="flex rounded-full bg-white/90 p-1 text-sm font-medium shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur dark:bg-zinc-800/90 dark:ring-white/10"
+    >
+      {routing.locales.map((locale) => (
+        <Link
+          key={locale}
+          href={pathname}
+          locale={locale}
+          lang={locale}
+          replace
+          scroll={false}
+          aria-label={LANGUAGE_NAMES[locale]}
+          aria-current={locale === current ? 'true' : undefined}
+          className={clsx(
+            'flex h-8 items-center rounded-full px-2.5 transition',
+            locale === current
+              ? 'bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-900'
+              : 'text-zinc-600 hover:text-teal-700 dark:text-zinc-300 dark:hover:text-teal-400',
+          )}
+        >
+          {locale.toUpperCase()}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
 function ThemeToggle () {
+  const t = useTranslations('menu')
   let { resolvedTheme, setTheme } = useTheme()
   let otherTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
   // false on the server and on the first render, true in the browser after that
@@ -195,7 +232,7 @@ function ThemeToggle () {
   return (
     <button
       type="button"
-      aria-label={mounted ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
+      aria-label={mounted && otherTheme === 'light' ? t('lightTheme') : t('darkTheme')}
       className="group rounded-full bg-white/90 px-3 py-2 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20"
       onClick={() => setTheme(otherTheme)}
     >
@@ -235,10 +272,11 @@ function Avatar ({
 }: Omit<React.ComponentPropsWithoutRef<typeof Link>, 'href'> & {
   large?: boolean
 }) {
+  const t = useTranslations('menu')
   return (
     <Link
       href="/"
-      aria-label="Home"
+      aria-label={t('home')}
       className={clsx(className, 'pointer-events-auto')}
       {...props}
     >
@@ -257,16 +295,6 @@ function Avatar ({
 }
 
 export function Header () {
-  const locale = useLocale()
-  const router = useRouter()
-  const [isPending, startTransition] = useTransition()
-  const pathname = usePathname()
-
-  const onLocaleChange = (nextLocale: Locale) => {
-    startTransition(() => {
-      router.replace(pathname, { locale: nextLocale })
-    })
-  }
   let isHomePage = usePathname() === '/'
 
   let headerRef = useRef<React.ElementRef<'div'>>(null)
@@ -435,7 +463,7 @@ export function Header () {
                 'var(--header-inner-position)' as React.CSSProperties['position'],
             }}
           >
-            <div className="relative flex gap-4">
+            <div className="relative flex gap-2 sm:gap-4">
               <div className="flex flex-1">
                 {!isHomePage && (
                   <AvatarContainer>
@@ -450,14 +478,8 @@ export function Header () {
               </div>
               <div className="flex justify-end md:flex-1">
                 <div
-                  className="pointer-events-auto flex items-center space-x-3">
-                  <button
-                    type="button"
-                    className="group rounded-full bg-white/90 px-3 py-2 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20"
-                    onClick={() => onLocaleChange(
-                      locale === 'en' ? 'th' : 'en')}
-                  >
-                    {locale === 'en' ? 'EN' : 'ไทย'}   </button>
+                  className="pointer-events-auto flex items-center space-x-2 sm:space-x-3">
+                  <LanguageSwitch/>
                   <ThemeToggle/>
                 </div>
               </div>

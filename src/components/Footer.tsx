@@ -13,7 +13,7 @@ function NavLink ({
   return (
     <AppLink
       href={href}
-      className="transition hover:text-teal-500 dark:hover:text-teal-400"
+      className="transition hover:text-teal-700 dark:hover:text-teal-400"
     >
       {children}
     </AppLink>
