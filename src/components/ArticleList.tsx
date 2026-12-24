@@ -1,13 +1,15 @@
-'use client'
-
 import type { Article } from '@/lib/articles'
-import useSWR from 'swr'
-import { fetcher } from '@/hooks/fetcher'
 import { Card } from '@/components/Card'
+import { DEVTO_PROFILE_URL, getArticles, getReadingMinutes } from '@/lib/devto'
 import { formatDate } from '@/lib/formatDate'
 import { useTranslations } from 'next-intl'
 
-function Article ({ article }: { article: Article }) {
+type ArticleProps = {
+  article: Article
+  minutes?: number
+}
+
+function Article ({ article, minutes }: ArticleProps) {
   const t = useTranslations('articles')
   return (
     <Card as="article">
@@ -26,14 +28,14 @@ function Article ({ article }: { article: Article }) {
         </div>}
       <div className={'flex justify-between items-end w-full'}>
         <Card.Cta>{t('read')}</Card.Cta>
-        <p
-          className={'text-xs text-zinc-600 dark:text-zinc-400 relative'}>{article.reading_time_minutes} {t('min_read')}</p>
+        {minutes && <p
+          className={'text-xs text-zinc-600 dark:text-zinc-400 relative'}>{minutes} {t('min_read')}</p>}
       </div>
     </Card>
   )
 }
 
-function ArticleMain ({ article }: { article: Article }) {
+function ArticleMain ({ article, minutes }: ArticleProps) {
   const t = useTranslations('articles')
   return (
     <article className="md:grid md:grid-cols-4 md:items-baseline">
@@ -53,13 +55,14 @@ function ArticleMain ({ article }: { article: Article }) {
         {article.tag_list &&
           <div className={'flex gap-3 mt-3 flex-wrap relative'}>
             {(article.tag_list || []).map((v) => <span
+              key={v}
               className="inline-flex items-center text-xs font-medium">#{v}</span>)
             }
           </div>}
         <div className={'flex justify-between items-end w-full'}>
           <Card.Cta>{t('read')}</Card.Cta>
-          <p
-            className={'text-xs text-zinc-600 dark:text-zinc-400 relative'}>{article.reading_time_minutes} {t('min_read')}</p>
+          {minutes && <p
+            className={'text-xs text-zinc-600 dark:text-zinc-400 relative'}>{minutes} {t('min_read')}</p>}
         </div>
       </Card>
       <Card.Eyebrow
@@ -73,19 +76,27 @@ function ArticleMain ({ article }: { article: Article }) {
   )
 }
 
-export function ArticleList ({ max, isMain }: {
+function NoArticles () {
+  const t = useTranslations('articles')
+  return (
+    <a href={DEVTO_PROFILE_URL}
+       className="text-sm font-medium text-zinc-800 underline dark:text-zinc-200">
+      {t('empty')}
+    </a>
+  )
+}
+
+export async function ArticleList ({ max, isMain }: {
   max?: number,
   isMain?: boolean
 }) {
-  const { data, error, isLoading } = useSWR<Article[]>(
-    'https://dev.to/api/articles?username=pskclub',
-    fetcher,
-  )
-  return isMain ? (data || []).
-    map((article) => (
-      <ArticleMain key={article.id} article={article}/>
-    )) : (data || []).slice(0, max || (data || []).length).map((article) => (
-    <Article key={article.slug} article={article}/>
-  ))
+  const articles = (await getArticles()).slice(0, max)
+  if (articles.length === 0) return <NoArticles/>
 
+  const minutes = await getReadingMinutes(articles)
+  const Item = isMain ? ArticleMain : Article
+
+  return articles.map((article) => (
+    <Item key={article.id} article={article} minutes={minutes.get(article.slug)}/>
+  ))
 }

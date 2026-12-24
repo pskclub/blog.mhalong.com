@@ -1,10 +1,9 @@
-import { type Metadata } from 'next'
-
 import { Card } from '@/components/Card'
 import { Section } from '@/components/Section'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
+import { pageMetadata } from '@/lib/site'
 
 function SpeakingSection ({
   children,
@@ -28,7 +27,7 @@ function Appearance ({
   description: string
   event: string
   cta?: string
-  href: string
+  href?: string
 }) {
   return (
     <Card as="article">
@@ -42,10 +41,17 @@ function Appearance ({
   )
 }
 
-export const metadata: Metadata = {
-  title: 'Speaking',
-  description:
-    'I\'ve had the opportunity to speak at various tech events and meetups.',
+export async function generateMetadata ({ params: { locale } }: {
+  params: { locale: string }
+}) {
+  const t = await getTranslations({ locale })
+
+  return pageMetadata({
+    locale,
+    path: '/speaking',
+    title: t('menu.speaking'),
+    description: t('speaking.title'),
+  })
 }
 
 export default function Speaking ({ params: { locale } }: {
@@ -61,25 +67,21 @@ export default function Speaking ({ params: { locale } }: {
       <div className="space-y-20">
         <SpeakingSection title={t("sections.conference")}>
           <Appearance
-            href="#"
             title={t("appearances.experience.title")}
             description={t("appearances.experience.description")}
             event={t("appearances.experience.event")}
           />
           <Appearance
-            href="#"
             title={t("appearances.microfrontend.title")}
             description={t("appearances.microfrontend.description")}
             event={t("appearances.microfrontend.event")}
           />
           <Appearance
-            href="#"
             title={t("appearances.sentry.title")}
             description={t("appearances.sentry.description")}
             event={t("appearances.sentry.event")}
           />
           <Appearance
-            href="#"
             title={t("appearances.typescript.title")}
             description={t("appearances.typescript.description")}
             event={t("appearances.typescript.event")}

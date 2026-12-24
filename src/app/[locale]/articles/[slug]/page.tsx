@@ -1,83 +1,60 @@
-import React from 'react'
-import type { Article } from '@/lib/articles'
-import { ArticleLayout } from '@/components/ArticleLayout'
+import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import type { Metadata, ResolvingMetadata } from 'next'
+import { setRequestLocale } from 'next-intl/server'
+
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { getArticle } from '@/lib/devto'
+import { pageMetadata, SITE_NAME } from '@/lib/site'
 
 interface PageProps {
   params: {
+    locale: string
     slug: string
   }
 }
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+// Each article page is built on its first visit and then kept, so a slow or
+// failing dev.to does not take down pages that were already read.
+export function generateStaticParams () {
+  return []
+}
 
-// Fetch article data
-async function getArticle (slug: string): Promise<Article> {
-  try {
-    const res = await fetch(
-      `https://dev.to/api/articles/pskclub/${slug}`,
-      { cache: 'no-store' },
-    )
+export async function generateMetadata ({
+  params: { locale, slug },
+}: PageProps): Promise<Metadata> {
+  const article = await getArticle(slug)
+  if (!article) return {}
 
-    if (!res.ok) {
-      throw new Error('Article not found')
-    }
+  const metadata = pageMetadata({
+    locale,
+    path: `/articles/${slug}`,
+    title: article.title,
+    description: article.description,
+  })
+  const images = article.cover_image
+    ? [{ url: article.cover_image, alt: article.title }]
+    : metadata.openGraph?.images
 
-    return res.json()
-  } catch (error) {
-    console.error('Failed to fetch article:', error)
-    throw error
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      type: 'article',
+      publishedTime: article.published_at,
+      authors: [SITE_NAME],
+      images,
+    },
+    twitter: { ...metadata.twitter, images },
   }
 }
 
-// Generate metadata for the page
-export async function generateMetadata (
-  { params }: PageProps,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
-  try {
-    const article = await getArticle(params.slug)
+export default async function ArticlePage ({
+  params: { locale, slug },
+}: PageProps) {
+  setRequestLocale(locale)
 
-    return {
-      title: article.title,
-      description: article.description,
-      openGraph: {
-        title: article.title,
-        description: article.description,
-        type: 'article',
-        publishedTime: article.published_at,
-        authors: ['Passakon Puttasuwan'],
-        images: [
-          {
-            url: article.cover_image || '',
-            width: 1200,
-            height: 630,
-            alt: article.title,
-          },
-        ],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: article.title,
-        description: article.description,
-        images: [article.cover_image || ''],
-      },
-    }
-  } catch (error) {
-    return {
-      title: 'Article Not Found',
-      description: 'The requested article could not be found',
-    }
-  }
-}
+  const article = await getArticle(slug)
+  if (!article) notFound()
 
-export default async function ArticlePage ({ params }: PageProps) {
-  try {
-    const article = await getArticle(params.slug)
-    return <ArticleLayout article={article} isLoading={false}/>
-  } catch (error) {
-    return notFound()
-  }
+  return <ArticleLayout article={article}/>
 }

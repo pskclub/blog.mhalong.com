@@ -165,7 +165,8 @@
       "title": "Writing about software development, system architecture, and tech experiences.",
       "intro": "All of my thoughts on full-stack development, DevOps practices, and software engineering experiences, collected in chronological order.",
       "read": "Read Article",
-      "min_read": "min read"
+      "min_read": "min read",
+      "empty": "Articles could not load right now. Read them on dev.to."
     },
     "about": {
       "title": "I'm Passakon. Software Engineer & Full Stack Developer",
@@ -207,6 +208,11 @@
       "projects": "Projects",
       "speaking": "Speaking",
       "uses": "Uses"
+    },
+    "error": {
+      "title": "This page could not load",
+      "description": "Something went wrong while loading the content. Please try again in a moment.",
+      "retry": "Try again"
     }
   },
   "th": {
@@ -217,7 +223,7 @@
     },
     "projects": {
       "title": "เครื่องมือและแอปฯ ที่สร้างมาแก้ปัญหาจริง",
-      "intro": "มีหลายคนถามบ่อยๆ ว่าผมใช้เครื่องมืออะไรบ้างสำหรับทำงาน หรือซื้ออะไรมาเพิ่มความ productive (หรือบางทีก็เพื่อสร้างบรรยากาศเฉยๆ) นี่คือสิ่งที่ผมใช้จริงและแนะนำ"
+      "intro": "ตลอดหลายปีที่ผ่านมา ผมทำโปรเจกต์มาหลายแบบ โดยเน้นเรื่องประสิทธิภาพ การขยายระบบ และประสบการณ์ของผู้ใช้ งานส่วนใหญ่เป็น Full Stack, DevOps และการออกแบบระบบ นี่คือผลงานบางส่วนที่เล่าเส้นทางและการเติบโตของผมในฐานะนักพัฒนา"
     },
     "uses": {
       "title": "ซอฟต์แวร์ อุปกรณ์ และของใช้ที่ผมชอบ",
@@ -375,7 +381,8 @@
       "title": "บทความเกี่ยวกับการพัฒนาซอฟต์แวร์ สถาปัตยกรรมระบบ และประสบการณ์ด้านเทคโนโลยี",
       "intro": "รวบรวมความคิดทั้งหมดของผมเกี่ยวกับการพัฒนาแบบฟูลสแต็ก การทำ DevOps และประสบการณ์ด้านวิศวกรรมซอฟต์แวร์ เรียงตามลำดับเวลา",
       "read": "อ่านบทความ",
-      "min_read": "นาทีในการอ่าน"
+      "min_read": "นาทีในการอ่าน",
+      "empty": "ตอนนี้โหลดบทความไม่ได้ อ่านได้ที่ dev.to"
     },
     "about": {
       "title": "ผมภาสกร เป็น Full Stack Engineer และ Software Developer",
@@ -417,6 +424,11 @@
       "projects": "ผลงาน",
       "speaking": "บรรยาย",
       "uses": "เครื่องมือ"
+    },
+    "error": {
+      "title": "โหลดหน้านี้ไม่สำเร็จ",
+      "description": "มีบางอย่างผิดพลาดระหว่างโหลดเนื้อหา ลองใหม่อีกครั้งในอีกสักครู่",
+      "retry": "ลองใหม่"
     }
   }
 }

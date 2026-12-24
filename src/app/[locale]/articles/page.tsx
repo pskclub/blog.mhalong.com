@@ -1,13 +1,20 @@
-import { type Metadata } from 'next'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { ArticleList } from '@/components/ArticleList'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
+import { pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Articles',
-  description:
-    'All of my thoughts on full-stack development, DevOps practices, and software engineering experiences, collected in chronological order.',
+export async function generateMetadata ({ params: { locale } }: {
+  params: { locale: string }
+}) {
+  const t = await getTranslations({ locale })
+
+  return pageMetadata({
+    locale,
+    path: '/articles',
+    title: t('menu.articles'),
+    description: t('articles.title'),
+  })
 }
 
 export default function ArticlesIndex ({ params: { locale } }: {

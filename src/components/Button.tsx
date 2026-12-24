@@ -1,5 +1,6 @@
-import Link from 'next/link'
 import clsx from 'clsx'
+
+import { AppLink } from '@/components/AppLink'
 
 const variantStyles = {
   primary:
@@ -12,7 +13,7 @@ type ButtonProps = {
   variant?: keyof typeof variantStyles
 } & (
   | (React.ComponentPropsWithoutRef<'button'> & { href?: undefined })
-  | React.ComponentPropsWithoutRef<typeof Link>
+  | React.ComponentPropsWithoutRef<typeof AppLink>
 )
 
 export function Button({
@@ -29,6 +30,6 @@ export function Button({
   return typeof props.href === 'undefined' ? (
     <button className={className} {...props} />
   ) : (
-    <Link className={className} {...props} />
+    <AppLink className={className} {...props} />
   )
 }
