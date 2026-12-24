@@ -6,9 +6,8 @@ import logoMhalong from '@/images/favicon.png'
 
 export interface Project {
   // Name and description are in messages.json under projects.items.<id>
-  id: 'paysync' | 'chords' | 'qraft' | 'name' | 'mineCore' | 'igetdorm'
+  id: 'paysync' | 'qraft' | 'name' | 'mineCore' | 'igetdorm'
   logo: ImageProps['src']
-  logoBackground?: string
   link?: { href: string; label: string }
 }
 
@@ -20,16 +19,6 @@ export const projects: Project[] = [
     link: {
       href: 'https://paysync.mhalong.com',
       label: 'paysync.mhalong.com',
-    },
-  },
-  {
-    id: 'chords',
-    logo: 'https://chords.mhalong.com/logo.png',
-    // The logo is white, so it needs a colour behind it.
-    logoBackground: 'bg-orange-500',
-    link: {
-      href: 'https://chords.mhalong.com',
-      label: 'chords.mhalong.com',
     },
   },
   {
