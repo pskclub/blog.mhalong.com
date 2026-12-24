@@ -213,6 +213,11 @@
       "title": "This page could not load",
       "description": "Something went wrong while loading the content. Please try again in a moment.",
       "retry": "Try again"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "Sorry, we couldn’t find the page you’re looking for.",
+      "home": "Go back home"
     }
   },
   "th": {
@@ -429,6 +434,11 @@
       "title": "โหลดหน้านี้ไม่สำเร็จ",
       "description": "มีบางอย่างผิดพลาดระหว่างโหลดเนื้อหา ลองใหม่อีกครั้งในอีกสักครู่",
       "retry": "ลองใหม่"
+    },
+    "notFound": {
+      "title": "ไม่พบหน้านี้",
+      "description": "ขออภัย ไม่พบหน้าที่คุณกำลังหา",
+      "home": "กลับหน้าแรก"
     }
   }
 }

@@ -1,12 +1,14 @@
+import { use } from 'react'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { ArticleList } from '@/components/ArticleList'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
 import { pageMetadata } from '@/lib/site'
 
-export async function generateMetadata ({ params: { locale } }: {
-  params: { locale: string }
+export async function generateMetadata ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = await params
   const t = await getTranslations({ locale })
 
   return pageMetadata({
@@ -17,9 +19,10 @@ export async function generateMetadata ({ params: { locale } }: {
   })
 }
 
-export default function ArticlesIndex ({ params: { locale } }: {
-  params: { locale: string }
+export default function ArticlesIndex ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = use(params)
   setRequestLocale(locale)
   const t = useTranslations('articles')
   return (

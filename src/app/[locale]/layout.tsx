@@ -1,5 +1,6 @@
 import { type Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import BaseLayout from '@/components/BaseLayout'
@@ -9,9 +10,10 @@ export function generateStaticParams () {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export async function generateMetadata ({ params: { locale } }: {
-  params: { locale: string }
+export async function generateMetadata ({ params }: {
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
+  const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'home' })
 
   return {
@@ -27,18 +29,19 @@ export async function generateMetadata ({ params: { locale } }: {
 
 export default async function RootLayout ({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params
   // Ensure that the incoming `locale` is valid
-  if (!routing.locales.includes(locale as any)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
 
   // Enable static rendering
-  setRequestLocale(locale || 'en')
+  setRequestLocale(locale)
 
   return (
     <BaseLayout locale={locale}>{children}</BaseLayout>

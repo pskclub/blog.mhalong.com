@@ -1,3 +1,4 @@
+import { use } from 'react'
 import { Card } from '@/components/Card'
 import { Section } from '@/components/Section'
 import { SimpleLayout } from '@/components/SimpleLayout'
@@ -41,9 +42,10 @@ function Appearance ({
   )
 }
 
-export async function generateMetadata ({ params: { locale } }: {
-  params: { locale: string }
+export async function generateMetadata ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = await params
   const t = await getTranslations({ locale })
 
   return pageMetadata({
@@ -54,9 +56,10 @@ export async function generateMetadata ({ params: { locale } }: {
   })
 }
 
-export default function Speaking ({ params: { locale } }: {
-  params: { locale: string }
+export default function Speaking ({ params }: {
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = use(params)
   setRequestLocale(locale)
   const t = useTranslations('speaking')
   return (

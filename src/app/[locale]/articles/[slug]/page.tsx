@@ -7,10 +7,10 @@ import { getArticle } from '@/lib/devto'
 import { pageMetadata, SITE_NAME } from '@/lib/site'
 
 interface PageProps {
-  params: {
+  params: Promise<{
     locale: string
     slug: string
-  }
+  }>
 }
 
 // Each article page is built on its first visit and then kept, so a slow or
@@ -19,9 +19,8 @@ export function generateStaticParams () {
   return []
 }
 
-export async function generateMetadata ({
-  params: { locale, slug },
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata ({ params }: PageProps): Promise<Metadata> {
+  const { locale, slug } = await params
   const article = await getArticle(slug)
   if (!article) return {}
 
@@ -48,9 +47,8 @@ export async function generateMetadata ({
   }
 }
 
-export default async function ArticlePage ({
-  params: { locale, slug },
-}: PageProps) {
+export default async function ArticlePage ({ params }: PageProps) {
+  const { locale, slug } = await params
   setRequestLocale(locale)
 
   const article = await getArticle(slug)
