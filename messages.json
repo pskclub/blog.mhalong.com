@@ -154,10 +154,6 @@
           "name": "PaySync",
           "description": "Splits food bills fairly, so nobody ends up paying too much."
         },
-        "chords": {
-          "name": "Mhalong chords",
-          "description": "Look up and learn guitar chords, with diagrams and detailed finger positions."
-        },
         "mineCore": {
           "name": "mine-core",
           "description": "A batteries-included Go framework for backend services: HTTP, SQL, MongoDB, cache, queues, jobs, storage and observability behind one consistent context."
@@ -301,10 +297,6 @@
         "paysync": {
           "name": "PaySync",
           "description": "แบ่งค่าอาหารอย่างยุติธรรม ไม่มีใครเสียเปรียบ"
-        },
-        "chords": {
-          "name": "Mhalong chords",
-          "description": "ค้นหาและเรียนรู้คอร์ดกีตาร์ พร้อมแผนภาพและตำแหน่งนิ้วกดที่ละเอียด"
         },
         "mineCore": {
           "name": "mine-core",
